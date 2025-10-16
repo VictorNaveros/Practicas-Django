@@ -1,0 +1,15 @@
+<h1>Buscar Empleados por Palabra Clave</h1>
+
+<form method="get">{% csrf_token %}
+    <input type="text" id="kword" name="kword" placeholder="Ingrese palabra clave">
+    <button type="submit">Buscar</button>
+</form>
+
+<h2>Lista de Resultados</h2>
+<ul>
+    {% for empleado in object_list %}
+        <li>{{ empleado.firts_name }} {{ empleado.last_name }} - {{ empleado.habilidades.all|join:", " }}</li>
+    {% empty %}
+        <li>No hay empleados disponibles.</li>
+    {% endfor %}
+</ul>

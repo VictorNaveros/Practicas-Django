@@ -1,0 +1,21 @@
+<h1>Detalle de un Empleado {{Titulo}}</h1>
+{{empleado}}
+
+<h2>Todos los Datos</h2>
+<p> {{empleado.firts_name}} </p>
+<p> {{empleado.last_name}} </p>
+<p> {{empleado.departamento}} </p>
+<p> {{empleado.habilidades}} </p>
+<p> {{ empleado.get_genero_display }} </p>
+
+{% if empleado.foto %}
+    <img src="{{ empleado.foto.url }}" alt="Foto de {{ empleado.firts_name }}" width="200">
+{% else %}
+    <p>Este empleado no tiene foto.</p>
+{% endif %}
+
+{% if empleado.certificados %}
+    <a href="{{ empleado.certificados.url }}" target="_blank">Ver certificado PDF</a>
+{% else %}
+    <p>No tiene certificado subido.</p>
+{% endif %}

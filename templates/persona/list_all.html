@@ -1,0 +1,10 @@
+<h1>Lista de Todos los Empleados</h1>
+<ul>
+    {% for empleado in object_list %}
+        <li>{{ empleado.firts_name }} {{ empleado.last_name }} - {{ empleado.habilidades.all|join:", " }}</li>
+    {% empty %}
+        <li>No hay empleados disponibles.</li>
+    {% endfor %}
+</ul>
+
+

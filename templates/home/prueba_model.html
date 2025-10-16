@@ -1,0 +1,9 @@
+<h1>Listado elementos de una Bd</h1>
+<ul>
+    {% for Prueba in prueba_model %}
+        <li>{{Prueba.titulo}} - {{Prueba.subtitulo}}</li>
+    {% empty %}
+        <li>No hay pruebas para mostrar</li>
+    {% endfor %}
+    
+</ul>
