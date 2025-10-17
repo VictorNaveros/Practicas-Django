@@ -12,16 +12,6 @@ urlpatterns = [
     path('listar-habilidades/', views.ListHabilidadesEmpleado.as_view()),
     path('detalle-empleado/<pk>/', views.EmpleadoDetailView.as_view()),
     path('crear-empleado/', views.EmpleadoCreateView.as_view()),
-    path(
-        'success/',
-        views.SuccessView.as_view(),
-        name='correcto'
-        ),
-    path(
-        'seactualizo/',
-        views.SeactualizoView.as_view(),
-        name='seactualizo'
-        ),
     path('editar-empleado/<pk>/', views.EmpleadoUpdateView.as_view() ),
     path('eliminar-empleado/<pk>/', views.EmpleadoDeleteView.as_view()),
 ]

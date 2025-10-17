@@ -1,14 +1,15 @@
 <h1>Eliminar al Empleado </h1>
 
 
-{% if not mensaje %}
+
 <form method="post">
     {% csrf_token %}
     <p>¿Confirma que desea eliminar a {{ object.firts_name }} {{ object.last_name }}?</p>
     <button type="submit">Eliminar</button>
 </form>
-{% else %}
-    <div style="color: red; font-weight: bold;">
-        {{ mensaje }}
-    </div>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color:black;">{{ message }}</p>
+  {% endfor %}
 {% endif %}

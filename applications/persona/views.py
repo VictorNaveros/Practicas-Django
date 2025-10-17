@@ -88,20 +88,22 @@ class EmpleadoCreateView(CreateView):
     template_name='persona/add.html'
     model= Empleados
     fields= ['firts_name', 'last_name','job', 'departamento', 'habilidades',]
-    success_url= reverse_lazy('persona.app:correcto')
 
     def form_valid(self, form):
         #Logrica del Proceso de Validacion
         empleado= form.save()
         empleado.full_name= empleado.firts_name + ' ' + empleado.last_name
         empleado.save()
-        return super().form_valid(form)
+        messages.success(self.request, f"✅ El empleado {empleado.full_name} fue creado correctamente.")
+        
+        # Volver a renderizar el mismo formulario vacío (para crear otro si se desea)
+        form = self.get_form_class()()
+        return render(self.request, self.template_name, {'form': form})
     
 class EmpleadoUpdateView(UpdateView):
     template_name='persona/update.html'
     model= Empleados
     fields= ['firts_name', 'last_name','job', 'departamento', 'habilidades',]
-    success_url= reverse_lazy('persona.app:seactualizo')
 
     def post(self,request, *args,**kwargs):
         self.object= self.get_object()
@@ -115,8 +117,12 @@ class EmpleadoUpdateView(UpdateView):
         #Logrica del Proceso de Validacion
         print('**********Metodo Form Valid**********')
         print('*******************************')
-        return super(EmpleadoUpdateView,self).form_valid(form)
+        form.save()
+        # Agregar mensaje de éxito (sin redirección)
+        messages.success(self.request, f"✅ El empleado {form.instance.firts_name} {form.instance.last_name} fue actualizado correctamente.")
+        return render(self.request, self.template_name, {'form': form, 'object': form.instance})
     
+
 class EmpleadoDeleteView(DeleteView):
     model= Empleados
     template_name= 'persona/delete.html'
@@ -125,6 +131,8 @@ class EmpleadoDeleteView(DeleteView):
         empleado = self.get_object()
         nombre = f"{empleado.firts_name} {empleado.last_name}"
         empleado.delete()
-        return render(request, self.template_name, {
-            'mensaje': f"✅ El empleado {nombre} fue eliminado correctamente."
-        })
+        # Agrega el mensaje sin redirigir
+        messages.success(request, f"✅ El empleado {nombre} fue eliminado correctamente.")
+
+        # Renderiza de nuevo la misma plantilla mostrando el mensaje
+        return render(request, self.template_name)
